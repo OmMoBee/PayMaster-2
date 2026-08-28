@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Slip Gaji Karyawan</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            <div class="brand-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+
+            <div>
+                <span class="brand-title">PAYROLL</span>
+                <small>Employee Salary System</small>
+            </div>
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="container py-4">
+
+    <!-- HEADER -->
+
+    <div class="page-header fade-in">
+
+        <div>
+            <span class="small-label">
+                <i class="bi bi-file-earmark-text"></i>
+                PAYROLL MANAGEMENT
+            </span>
+
+            <h1>Slip Pembayaran Gaji</h1>
+
+            <p>
+                Kelola rincian gaji karyawan dengan cepat,
+                akurat, dan profesional.
+            </p>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            Sistem Aktif
+        </div>
+
+    </div>
+
+
+    <!-- ALERT -->
+
+    <div id="alertBox"></div>
+
+
+    <div class="row g-4">
+
+        <!-- =====================================
+             FORM
+        ====================================== -->
+
+        <div class="col-lg-7">
+
+            <div class="main-card slide-up">
+
+                <div class="card-header-custom">
+
+                    <div class="section-icon">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <div>
+                        <h5>Data Karyawan</h5>
+                        <p>Masukkan informasi karyawan</p>
+                    </div>
+
+                </div>
+
+
+                <div class="card-body-custom">
+
+                    <div class="row g-3">
+
+                        <!-- NAMA -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Nama Karyawan
+                                <span>*</span>
+                            </label>
+
+                            <div class="input-group custom-input">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-person"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="nama"
+                                    class="form-control"
+                                    placeholder="Masukkan nama karyawan"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- JABATAN -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Jabatan
+                                <span>*</span>
+                            </label>
+
+                            <div class="input-group custom-input">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-briefcase"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="jabatan"
+                                    class="form-control"
+                                    placeholder="Contoh: Staff"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PERIODE -->
+
+                        <div class="col-12">
+
+                            <label class="form-label">
+                                Periode Gaji
+                                <span>*</span>
+                            </label>
+
+                            <div class="input-group custom-input">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-calendar3"></i>
+                                </span>
+
+                                <input
+                                    type="month"
+                                    id="periode"
+                                    class="form-control"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PENDAPATAN -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h6>Pendapatan</h6>
+                                <small>Komponen pendapatan karyawan</small>
+                            </div>
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <!-- GAJI POKOK -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Gaji Pokok
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="gajiPokok"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- LEMBUR -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Uang Lembur
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="uangLembur"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- BONUS -->
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    Bonus
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="bonus"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-note"
+                                        id="btnTambahBonus"
+                                    >
+                                        <i class="bi bi-plus-lg"></i>
+                                        Catatan
+                                    </button>
+
+                                </div>
+
+
+                                <div
+                                    id="bonusNotes"
+                                    class="notes-container"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- POTONGAN -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h6>Potongan</h6>
+                                <small>Komponen pengurangan gaji</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <!-- POTONGAN GAJI -->
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    Potongan Gaji
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="potonganGaji"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-note"
+                                        id="btnTambahPotongan"
+                                    >
+                                        <i class="bi bi-plus-lg"></i>
+                                        Catatan
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    id="potonganNotes"
+                                    class="notes-container"
+                                ></div>
+
+                            </div>
+
+
+                            <!-- KASBON -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Kasbon
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="kasbon"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- KERUSAKAN -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Kerusakan Barang
+                                </label>
+
+                                <div class="input-group custom-input money-input">
+
+                                    <span class="input-group-text">Rp</span>
+
+                                    <input
+                                        type="text"
+                                        id="kerusakan"
+                                        class="form-control nominal"
+                                        inputmode="numeric"
+                                        placeholder="Masukkan nominal"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CATATAN -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h6>Catatan Tambahan</h6>
+                                <small>Pesan yang akan ditampilkan pada slip</small>
+                            </div>
+
+                        </div>
+
+
+                        <textarea
+                            id="catatanTambahan"
+                            class="form-control custom-textarea"
+                            rows="4"
+                            placeholder="Contoh: Terima kasih atas kerja kerasnya bulan ini..."
+                        >Terima kasih atas kerja kerasnya bulan ini.</textarea>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <div class="action-buttons">
+
+                        <button
+                            type="button"
+                            id="btnHitung"
+                            class="btn btn-primary-custom"
+                        >
+                            <i class="bi bi-calculator"></i>
+                            Hitung Gaji
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="btnPreview"
+                            class="btn btn-outline-custom"
+                        >
+                            <i class="bi bi-eye"></i>
+                            Preview Slip
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="btnSimpan"
+                            class="btn btn-save"
+                        >
+                            <i class="bi bi-floppy"></i>
+                            Simpan
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="btnReset"
+                            class="btn btn-light-custom"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             SUMMARY
+        ====================================== -->
+
+        <div class="col-lg-5">
+
+            <div class="summary-card slide-up">
+
+                <div class="summary-top">
+
+                    <div>
+
+                        <span>ESTIMASI GAJI BERSIH</span>
+
+                        <h2 id="summaryGaji">
+                            Rp 0
+                        </h2>
+
+                    </div>
+
+                    <div class="summary-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <!-- TOTAL PENDAPATAN -->
+
+                <div class="summary-row">
+
+                    <div>
+                        <i class="bi bi-arrow-up-circle"></i>
+                        <span>Total Pendapatan</span>
+                    </div>
+
+                    <strong id="summaryPendapatan">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <!-- TOTAL POTONGAN -->
+
+                <div class="summary-row">
+
+                    <div>
+                        <i class="bi bi-arrow-down-circle"></i>
+                        <span>Total Potongan</span>
+                    </div>
+
+                    <strong id="summaryPotongan">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-info">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Nilai gaji dihitung otomatis berdasarkan
+                        komponen pendapatan dan potongan.
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="btnCetak"
+                    class="btn btn-print w-100 mt-4"
+                >
+                    <i class="bi bi-printer"></i>
+                    Cetak Slip
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnWhatsApp"
+                    class="btn btn-whatsapp w-100 mt-2"
+                >
+                    <i class="bi bi-whatsapp"></i>
+                    Kirim ke WhatsApp
+                </button>
+
+            </div>
+
+
+            <!-- INFO CARD -->
+
+            <div class="info-card mt-4 slide-up">
+
+                <div class="info-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+
+                    <h6>Data Tersimpan Lokal</h6>
+
+                    <p>
+                        Data dapat disimpan di browser menggunakan
+                        LocalStorage dan tidak membutuhkan database.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================
+     MODAL PREVIEW
+========================================= -->
+
+<div
+    class="modal fade"
+    id="previewModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content preview-modal">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Preview Slip Gaji
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div id="slipPreview"></div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light-custom"
+                    data-bs-dismiss="modal"
+                >
+                    Tutup
+                </button>
+
+                <button
+                    type="button"
+                    id="modalPrint"
+                    class="btn btn-primary-custom"
+                >
+                    <i class="bi bi-printer"></i>
+                    Cetak
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     BOOTSTRAP JS
+========================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- CUSTOM JS -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
